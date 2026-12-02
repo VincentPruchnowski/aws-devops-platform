@@ -1,0 +1,22 @@
+# --- Terraform ---
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+
+# --- Ansible ---
+*.retry
+.vault_pass*
+
+# --- Node.js (API) ---
+node_modules/
+.env
+
+# --- Editors / OS ---
+.vscode/
+.DS_Store
