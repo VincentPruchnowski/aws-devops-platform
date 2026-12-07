@@ -14,3 +14,18 @@ output "nat_public_ip" {
   description = "Public IP used by the private servers to reach the internet"
   value       = aws_eip.nat.public_ip
 }
+
+output "web_public_ip" {
+  description = "Public IP of the web server"
+  value       = aws_instance.web.public_ip
+}
+
+output "db_private_ip" {
+  description = "Private IP of the PostgreSQL server"
+  value       = aws_instance.db.private_ip
+}
+
+output "elastic_private_ip" {
+  description = "Private IP of the Elasticsearch + Kibana server"
+  value       = aws_instance.elastic.private_ip
+}

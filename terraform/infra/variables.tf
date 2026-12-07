@@ -45,3 +45,12 @@ variable "ssh_public_key_path" {
   default     = "~/.ssh/aws-devops-platform.pub"
 }
 
+variable "instance_type" {
+  description = "EC2 instance type for each server"
+  type        = map(string)
+  default = {
+    web     = "t3.small"
+    db      = "t3.micro"
+    elastic = "m7i-flex.large"
+  }
+}
