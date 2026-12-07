@@ -1,0 +1,5 @@
+ansible_ssh_common_args: >-
+  -o ProxyCommand="ssh -W %h:%p -q
+  -i ~/.ssh/aws-devops-platform
+  -o StrictHostKeyChecking=accept-new
+  ubuntu@{{ hostvars[groups['role_web'][0]].ansible_host }}"

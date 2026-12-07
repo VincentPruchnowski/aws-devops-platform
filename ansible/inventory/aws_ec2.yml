@@ -1,0 +1,27 @@
+plugin: amazon.aws.aws_ec2
+strict: true
+
+regions:
+  - eu-west-3
+
+# Only the running servers of this project
+filters:
+  "tag:Project": "aws-devops-platform"
+  "instance-state-name": "running"
+
+# Use the name tag as the server's name in Ansible
+hostnames:
+  - "tag:Name"
+
+# Groups from the role tag: role_web, role_db, role_elastic
+keyed_groups:
+  - key: ec2_tags.Role
+    prefix: role
+
+# An extra group for the servers in the private subnet
+groups:
+  private: "ec2_tags.Role in ['db', 'elastic']"
+
+# How to reach each server: public IP if it has one, otherwise private IP
+compose:
+  ansible_host: "public_ip_address | default(private_ip_address, true)"

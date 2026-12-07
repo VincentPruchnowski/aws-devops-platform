@@ -27,7 +27,7 @@ resource "aws_instance" "web" {
   }
 
   tags = {
-    Name = "${var.project}-web", role = "web"
+    Name = "${var.project}-web", Role = "web"
   }
 }
 
@@ -58,7 +58,7 @@ resource "aws_instance" "db" {
   }
 
   tags = {
-    Name = "${var.project}-db", role = "db"
+    Name = "${var.project}-db", Role = "db"
   }
 }
 
@@ -85,6 +85,6 @@ resource "aws_instance" "elastic" {
   }
 
   tags = {
-    Name = "${var.project}-elastic", role = "elastic"
+    Name = "${var.project}-elastic", Role = "elastic"
   }
 }
