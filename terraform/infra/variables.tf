@@ -33,3 +33,15 @@ variable "private_subnet_cidr" {
   type        = string
   default     = "10.0.11.0/24"
 }
+
+variable "my_ip_cidr" {
+  description = "Your public IP in CIDR form (x.x.x.x/32), allowed to SSH into the web server"
+  type        = string
+}
+
+variable "ssh_public_key_path" {
+  description = "Path to the SSH public key file"
+  type        = string
+  default     = "~/.ssh/aws-devops-platform.pub"
+}
+
