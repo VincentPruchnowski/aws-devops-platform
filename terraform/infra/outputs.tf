@@ -29,3 +29,8 @@ output "elastic_private_ip" {
   description = "Private IP of the Elasticsearch + Kibana server"
   value       = aws_instance.elastic.private_ip
 }
+
+output "photos_bucket_name" {
+  description = "Name of the S3 bucket used to store photos"
+  value       = aws_s3_bucket.photos.bucket
+}
