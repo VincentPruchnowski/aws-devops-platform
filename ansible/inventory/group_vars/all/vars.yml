@@ -1,0 +1,7 @@
+ansible_user: ubuntu
+ansible_ssh_private_key_file: ~/.ssh/aws-devops-platform
+
+# Application database
+app_db_name: "travel_diary"
+app_db_user: "travel_app"
+app_db_password: "{{ vault_app_db_password }}"

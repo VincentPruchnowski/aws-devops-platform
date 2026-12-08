@@ -1,0 +1,6 @@
+---
+postgresql_version: "16"
+postgresql_conf_dir: "/etc/postgresql/{{ postgresql_version }}/main"
+
+# Who may connect over the network: the public subnet (web server)
+postgresql_allowed_cidr: "10.0.1.0/24"

@@ -4,3 +4,9 @@
   become: true
   roles:
     - common
+
+- name: PostgreSQL database server
+  hosts: role_db
+  become: true
+  roles:
+    - postgresql

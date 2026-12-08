@@ -1,0 +1,44 @@
+---
+- name: Install PostgreSQL and the Python driver used by Ansible
+  ansible.builtin.apt:
+    name:
+      - "postgresql"
+      - "python3-psycopg2"
+      - acl
+    state: present
+
+- name: Ensure PostgreSQL is running and enabled
+  ansible.builtin.service:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Listen on localhost and the private IP address of the server (the private subnet)
+  ansible.builtin.lineinfile:
+    path: "{{ postgresql_conf_dir }}/postgresql.conf"
+    regexp: "^#?listen_addresses\\s*="
+    line: "listen_addresses = 'localhost,{{ ansible_facts['default_ipv4']['address'] }}'"
+  notify: Restart postgresql
+
+- name: Allow the app user from the web subnet only (password required)
+  community.postgresql.postgresql_pg_hba:
+    dest: "{{ postgresql_conf_dir }}/pg_hba.conf"
+    contype: host
+    databases: "{{ app_db_name }}"
+    users: "{{ app_db_user }}"
+    source: "{{ postgresql_allowed_cidr }}"
+    method: scram-sha-256
+  notify: Reload postgresql
+
+- name: Create the application user
+  community.postgresql.postgresql_user:
+    name: "{{ app_db_user }}"
+    password: "{{ app_db_password }}"
+  become_user: postgres
+  no_log: true
+
+- name: Create the application database
+  community.postgresql.postgresql_db:
+    name: "{{ app_db_name }}"
+    owner: "{{ app_db_user }}"
+  become_user: postgres
