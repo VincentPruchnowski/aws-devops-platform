@@ -1,0 +1,10 @@
+---
+common_packages:
+  - ca-certificates
+  - curl
+  - htop
+  - jq
+  - unzip
+  - unattended-upgrades
+
+common_timezone: "Etc/UTC"
