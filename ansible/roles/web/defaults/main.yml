@@ -1,0 +1,9 @@
+---
+web_node_major: 24
+
+web_app_user: "travelapp"
+web_app_dir: "/opt/travel-diary"
+web_static_dir: "/var/www/travel-diary"
+
+web_api_port: 3000
+web_max_upload_size: 6M

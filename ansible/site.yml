@@ -10,3 +10,9 @@
   become: true
   roles:
     - postgresql
+
+- name: Web server (Nginx + Node.js)
+  hosts: role_web
+  become: true
+  roles:
+    - web
