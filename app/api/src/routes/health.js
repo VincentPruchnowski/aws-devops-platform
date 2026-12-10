@@ -6,7 +6,7 @@ const router = Router();
 router.get('/', (req, res) => {
     res.json({
         status: 'ok',
-        uptime: 'Math.round(process.uptime())', // Seconds since the process started
+        uptime: Math.round(process.uptime()), // Seconds since the process started
         timestamp: new Date().toISOString(),
     });
 });
