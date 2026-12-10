@@ -1,0 +1,25 @@
+[Unit]
+Description=Travel Diary API (Node.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ web_app_user }}
+Group={{ web_app_user }}
+WorkingDirectory={{ web_app_dir }}
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT={{ web_api_port }}
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the process can't gain privileges or write to the system
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

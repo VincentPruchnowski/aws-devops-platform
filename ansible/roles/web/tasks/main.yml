@@ -84,3 +84,46 @@
     name: nginx
     state: started
     enabled: true
+
+- name: Copy API source code
+  ansible.builtin.copy:
+    src: "{{ web_api_src }}/src/" # trailing / = copy the CONTENT of src/
+    dest: "{{ web_app_dir }}/src/"
+    owner: root
+    group: "{{ web_app_user }}"
+    mode: "u=rwX,g=rX,o="
+  notify: Restart API
+
+- name: Copy package.json and package-lock.json
+  ansible.builtin.copy:
+    src: "{{ web_api_src }}/{{ item }}"
+    dest: "{{ web_app_dir }}/{{ item }}"
+    owner: root
+    group: "{{ web_app_user }}"
+    mode: "0640"
+  loop:
+    - package.json
+    - package-lock.json
+  register: web_api_packages
+  notify: Restart API
+
+- name: Install production dependencies (npm ci)
+  community.general.npm:
+    path: "{{ web_app_dir }}"
+    ci: true
+    production: true
+  when: web_api_packages.changed
+
+- name: Install the systemd unit
+  ansible.builtin.template:
+    src: travel-diary-api.service.j2
+    dest: "/etc/systemd/system/{{ web_api_service }}.service"
+    mode: "0644"
+  notify: Restart API
+
+- name: Enable and start the API service
+  ansible.builtin.systemd_service:
+    name: "{{ web_api_service }}"
+    enabled: true
+    state: started
+    daemon_reload: true
