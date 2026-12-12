@@ -1,19 +1,27 @@
 {
-  "name": "module",
+  "name": "catwalk-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "src/index.js",
+  "private": true,
+  "description": "Catwalk travel journal API",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/server.js",
-    "dev": "node --env-file=.env --watch src/server.js"
+    "dev": "node --env-file=.env --watch src/server.js",
+    "migrate": "node-pg-migrate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "express": "^5.3.0",
+    "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "dotenv": "^18.0.10"
   }
 }
