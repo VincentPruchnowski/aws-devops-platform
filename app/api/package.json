@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --env-file=.env --watch src/server.js",
+    "seed:countries": "node --env-file-if-exists=.env src/scripts/seed-countries.js",
+    "seed:demo": "node --env-file-if-exists=.env src/scripts/seed-demo.js",
     "migrate": "node-pg-migrate"
   },
   "keywords": [],
@@ -17,6 +19,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "countries-list": "^3.4.1",
     "express": "^5.3.0",
     "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1"
