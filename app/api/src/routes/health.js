@@ -1,14 +1,24 @@
 import { Router } from 'express';
+import { pool } from '../db.js';
 
 const router = Router();
 
-// Get /api/v1/health -> used by Nginx, monitoring and CI to check the API is alive
-router.get('/', (req, res) => {
-    res.json({
-        status: 'ok',
-        uptime: Math.round(process.uptime()), // Seconds since the process started
-        timestamp: new Date().toISOString(),
-    });
+router.get('/', async (req, res) => {
+  let database = 'ok';
+  try {
+    await pool.query('SELECT 1');
+  } catch (err) {
+    database = 'down';
+    console.error('Health check: database unreachable', err.message);
+  }
+
+  const healthy = database === 'ok';
+  res.status(healthy ? 200 : 503).json({
+    status: healthy ? 'ok' : 'degraded',
+    database,
+    uptime: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 export default router;
